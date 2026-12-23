@@ -49,7 +49,7 @@ export default function Landscape({ expenses, totals, activeCategory, isReady, c
         {isReady && (
           <div className="headline">
             <p>{getHeadline(totals)}</p>
-            <span>Each ridge is a category. It rises where you spent more. The sun rises as you save.</span>
+            <span>Each hill is a category. The sun rises as you save.</span>
           </div>
         )}
       </div>
