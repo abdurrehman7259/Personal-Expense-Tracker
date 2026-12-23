@@ -1,0 +1,127 @@
+{
+  "info": {
+    "name": "Personal Expense Tracker API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://expense-tracker-api-ark.vercel.app"
+    },
+    {
+      "key": "id",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. GET all (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/expenses"
+      }
+    },
+    {
+      "name": "2. POST create (201)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set('id', pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Bus fare to campus\",\n  \"amount\": 250,\n  \"category\": \"Travel\",\n  \"date\": \"2026-12-23\",\n  \"type\": \"Expense\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{base_url}}/api/expenses"
+      }
+    },
+    {
+      "name": "3. GET one (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/expenses/{{id}}"
+      }
+    },
+    {
+      "name": "4. PUT update (200)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Bus fare to campus\",\n  \"amount\": 300,\n  \"category\": \"Travel\",\n  \"date\": \"2026-12-23\",\n  \"type\": \"Expense\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{base_url}}/api/expenses/{{id}}"
+      }
+    },
+    {
+      "name": "5. DELETE (200)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{base_url}}/api/expenses/{{id}}"
+      }
+    },
+    {
+      "name": "6. POST invalid (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"\",\n  \"amount\": -5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{base_url}}/api/expenses"
+      }
+    },
+    {
+      "name": "7. GET unknown id (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/expenses/999999"
+      }
+    }
+  ]
+}

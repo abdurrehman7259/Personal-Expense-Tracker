@@ -33,6 +33,9 @@ You need Node.js 20 or newer and a Supabase project.
 
    Open http://localhost:5173.
 
+Live app: https://expense-tracker-ark.vercel.app
+Live API: https://expense-tracker-api-ark.vercel.app/api/expenses
+
 Run the backend tests with `npm test` inside `backend`.
 
 ## API
