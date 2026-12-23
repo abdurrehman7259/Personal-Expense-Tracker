@@ -1,10 +1,12 @@
 export const CATEGORIES = ['Food', 'Travel', 'Bills', 'Other'];
 export const TYPES = ['Expense', 'Income'];
 
-const numberFormat = new Intl.NumberFormat('en-PK', { maximumFractionDigits: 2 });
+const wholeFormat = new Intl.NumberFormat('en-PK', { maximumFractionDigits: 0 });
+const decimalFormat = new Intl.NumberFormat('en-PK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 export function formatMoney(value) {
-  return `${value < 0 ? '−' : ''}Rs ${numberFormat.format(Math.abs(value))}`;
+  const format = Number.isInteger(value) ? wholeFormat : decimalFormat;
+  return `${value < 0 ? '−' : ''}Rs ${format.format(Math.abs(value))}`;
 }
 
 // "2026-12-23" is read as a local day, so it never shifts with the time zone.
